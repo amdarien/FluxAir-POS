@@ -1,0 +1,28 @@
+# Crea el Release con el instalador ya publicado en fluxair.pages.dev, tras comprobar su huella.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          curl -fsS --retry 5 https://fluxair.pages.dev/versions.json -o /tmp/versions.json
+          ficha=$(jq -ce --arg v "$version" '.pos.releases[] | select(.version == $v)' /tmp/versions.json)
+          archivo=$(jq -r .url <<< "$ficha")
+          [[ "$archivo" == "FluxAirPOS-Setup-$version.exe" ]]
+          curl -fsS --retry 5 "https://fluxair.pages.dev/$archivo" -o "$archivo"
+          echo "$(jq -r .sha256 <<< "$ficha" | tr A-F a-f)  $archivo" | sha256sum -c
+          awk -v v="$version" '/^## /{ver = ($2 == v); next} ver' CHANGELOG.md > /tmp/notas.md
+          [[ -s /tmp/notas.md ]]
+          printf '\nSHA-256: `%s`\n' "$(jq -r .sha256 <<< "$ficha")" >> /tmp/notas.md
+          previa=(); [[ "$version" == *-* ]] && previa=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" "$archivo" --title "FluxAir POS $version" --notes-file /tmp/notas.md --verify-tag "${previa[@]}"

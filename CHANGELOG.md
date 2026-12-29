@@ -1,7 +1,8 @@
 # Novedades
 
-## 2.0.0 (en pruebas)
+## 2.0.0-alpha.2 (en pruebas)
 
+- Se actualiza desde el propio programa: en Configuración > Actualizaciones avisa de la versión nueva, la descarga, comprueba que es de FluxAir y la instala cuando tú digas.
 - Programa escrito de nuevo en Rust. En nuestras pruebas, abrir el punto de venta pasa de 7,5 a 1,2 ms y cobrar una venta de cinco productos, de 17 a 7 ms.
 - El instalador ocupa 14 MB. El de la 1.1.5 ocupaba 54.
 - Actualiza la 1.x conservando los datos, con respaldo previo y vuelta a la versión anterior si algo falla.

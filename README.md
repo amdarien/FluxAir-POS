@@ -38,7 +38,9 @@ La licencia es para un equipo y se comprueba en él, sin internet. Si vence, tus
 
 ## Actualizar
 
-Ejecuta el instalador nuevo encima del que tienes. Antes de cambiar nada respalda la base de datos y, si algo falla, restaura la versión anterior. Se conservan las ventas, los productos, las cuentas y la licencia.
+En la versión 2, entra en **Configuración > Actualizaciones** desde el equipo donde está instalado: descarga la versión nueva, comprueba que es de FluxAir y la instala al momento o al cerrar. Mientras se instala no se puede vender.
+
+Desde la versión 1, ejecuta el instalador nuevo encima del que tienes. Antes de cambiar nada respalda la base de datos y, si algo falla, restaura la versión anterior. Se conservan las ventas, los productos, las cuentas y la licencia.
 
 La versión 2 todavía no incluye el Negocio Restaurante. En esos equipos el instalador se detiene sin tocar nada.
 
