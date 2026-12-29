@@ -1,0 +1,7 @@
+# Repositorio público: solo se sube la presentación, nunca código, claves ni datos.
+*
+!.gitignore
+!README.md
+!CHANGELOG.md
+!capturas/
+!capturas/*.png
