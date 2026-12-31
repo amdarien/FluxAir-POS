@@ -1,5 +1,16 @@
 # Novedades
 
+## 2.0.0-alpha.5 (en pruebas)
+
+- Ventas: busca por producto y salen todos los tickets que lo llevan.
+- Devoluciones: elige uno, varios o todos los productos de un ticket, y cuántas unidades de cada uno.
+- El almacenero puede hacer devoluciones. Si no tiene turno abierto, elige de qué caja sale el efectivo.
+- Resumen del negocio: se puede filtrar por vendedor.
+- El tema por defecto se aplica al elegirlo.
+- Punto de venta: fotos de los productos y mejor manejo con teclado y pantalla táctil.
+- Avisa antes de salir con datos sin guardar y evita registrar dos veces la misma acción.
+- Correcciones en caja, turnos, almacén y avisos.
+
 ## 2.0.0-alpha.2 (en pruebas)
 
 - Se actualiza desde el propio programa: en Configuración > Actualizaciones avisa de la versión nueva, la descarga, comprueba que es de FluxAir y la instala cuando tú digas.
