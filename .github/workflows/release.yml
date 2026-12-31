@@ -1,22 +1,28 @@
 # Crea el Release con el instalador ya publicado en fluxair.pages.dev, tras comprobar su huella.
+# Sin actions/checkout: falla con este repositorio, que usa SHA-256. Al subir a main crea el Release que falte.
 name: Release
 on:
   push:
     tags: ['v*']
+    branches: [main]
 permissions:
   contents: write
+concurrency: release
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
       - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
+          curl -fsS --retry 5 "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/CHANGELOG.md" -o CHANGELOG.md
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"
+          else version=$(awk '/^## /{print $2; exit}' CHANGELOG.md); fi
+          tag="v$version"
+          if gh release view "$tag" > /dev/null 2>&1; then echo "$tag ya tiene Release"; exit 0; fi
+          if ! gh api "repos/$GH_REPO/git/ref/tags/$tag" > /dev/null 2>&1; then echo "$tag aún no tiene etiqueta"; exit 0; fi
           curl -fsS --retry 5 https://fluxair.pages.dev/versions.json -o /tmp/versions.json
           ficha=$(jq -ce --arg v "$version" '.pos.releases[] | select(.version == $v)' /tmp/versions.json)
           archivo=$(jq -r .url <<< "$ficha")
@@ -27,4 +33,4 @@ jobs:
           [[ -s /tmp/notas.md ]]
           printf '\nSHA-256: `%s`\n' "$(jq -r .sha256 <<< "$ficha")" >> /tmp/notas.md
           previa=(); [[ "$version" == *-* ]] && previa=(--prerelease)
-          gh release create "$GITHUB_REF_NAME" "$archivo" --title "FluxAir POS $version" --notes-file /tmp/notas.md --verify-tag "${previa[@]}"
+          gh release create "$tag" "$archivo" --title "FluxAir POS $version" --notes-file /tmp/notas.md --verify-tag "${previa[@]}"
